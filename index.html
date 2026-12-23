@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jO/uH4xd7gJjid1kfGz+oi+T0XZjxIkx6jl0LCwsEeY='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lG8H6fYkz8NaU9BczTa5w2S9pc1FVz84wQOzH1Hu7+8='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lienzo · inbox.md</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23196954'/%3E%3Cpath fill='white' d='M8 7h16v13l-6 6H8z'/%3E%3Cpath fill='%2384c2a3' d='M18 26v-6h6z'/%3E%3C/svg%3E">
 <style>
@@ -111,14 +111,61 @@ body.focus #importButton,body.focus #copy{display:none}
 }
 @media(max-width:370px){.tabs button{padding:0 6px}.icon{width:29px}#last span{display:none}#account{max-width:49vw}.brand{font-size:20px}}
 @media(max-height:500px){main{min-height:330px}header{height:54px}.row{margin-bottom:10px}main{padding:10px 0}}
+.modeBar{display:flex;align-items:center;padding:3px;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.modeBar button{font-size:13px;min-height:33px;color:var(--muted)}
+.modeBar button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 4px #20372511;border-color:var(--line)}
+.modeBar svg.i{height:16px;width:16px}
+#port{height:auto;min-height:0}
+#port .row p{margin:8px 0 0;color:var(--muted);font-size:15px}
+#port .row h1{letter-spacing:-1.3px}
+#port .row button{flex:none;font-size:13px}
+#clipPanels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#clipPanels .sheet{min-width:0;min-height:0}
+#clipPanels h2{font:600 15px/1.5 inherit;font-family:inherit;font-weight:600;letter-spacing:0;font-size:15px;display:flex;gap:10px;align-items:center}
+#clipPanels .tools{padding:14px 20px;min-height:61px}
+#clipPanels .tools .i{color:var(--accent)}
+#clipPanels .tools button{min-height:31px;color:var(--muted);font-size:13px;padding:0 6px}
+#clipPanels .foot{padding:13px 18px;font-size:13px;min-height:72px}
+#clipPanels .foot button{font-size:13px;font-weight:600}
+#clipPanels textarea{height:100%;width:100%;resize:none;background:none;display:block;padding:24px;outline:none;border:none;font:15px/1.65 ui-monospace,Consolas,monospace}
+#clipPanels textarea:focus{box-shadow:inset 3px 0 var(--accent)}
+#clipPanels textarea::placeholder{color:var(--muted);opacity:.85}
+#clipPanels .zone{position:relative;height:clamp(240px,43vh,560px)}
+#clipPanels .group{gap:7px;flex-wrap:wrap}
+#clipPanels .status{font-size:12px}
+#clipRight .tools{background:var(--soft);color:var(--accent)}
+#clipEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:var(--muted);text-align:center;padding:20px}
+#clipEmpty .illustration{color:var(--accent);width:min(235px,80%);opacity:.7;max-height:85px}
+#clipEmpty p{margin:0;max-width:300px}
+#clipNote{display:flex;gap:7px;align-items:center;justify-content:center;margin:20px 0 0;color:var(--muted);font-size:13px}
+#clipNote svg.i{height:16px;width:16px}
+#port details{color:var(--muted);font-size:13px;max-width:620px;margin:12px auto}
+#port summary{text-align:center;cursor:pointer}
+#clipErr{padding:12px 16px;background:var(--paper);color:var(--warn);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+@media(min-width:950px){nav{display:grid;grid-template-columns:1fr auto 1fr}nav>.group{justify-self:end}}
+@media(max-width:950px){#account{max-width:30vw}.modeBar button{padding:0 9px}#clipPanels .foot{flex-wrap:wrap}}
+@media(max-width:740px){
+ header{height:111px}nav{flex-wrap:wrap;align-content:center;row-gap:8px}.modeBar{order:3;width:100%}.modeBar button{flex:1}
+ main{height:calc(100dvh - 111px)}#account{max-width:50vw}
+ #clipPanels{grid-template-columns:1fr;gap:15px}#clipPanels .zone{height:clamp(145px,22dvh,350px)}
+ #clipPanels .tools{padding:8px 14px;min-height:46px}#clipPanels .foot{padding:9px 14px;min-height:58px}
+ #clipPanels textarea{padding:14px;font-size:16px}#clipEmpty{gap:6px;padding:12px}#clipEmpty .illustration{max-height:48px}
+ #port .row p{font-size:13px}#port .row button{padding:0 8px}#port .row h1{font-size:27px}
+ #clipNote{padding:0 8px}#clipPanels .foot button{padding:0 10px}
+}
+@media(max-width:399px){#refreshClip span{display:none}#refreshClip{width:37px}#clipPanels .status{max-width:100%}}
 </style>
 </head>
 <body>
 <header><nav>
 <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#18694f"/><path d="M9 10l17-3 3 19-17 3z" fill="#a5d6b7"/><path d="M12 9h17v15l-6 6H12z" fill="#fff"/><path d="M23 30v-6h6" fill="#82bc9b"/><path d="M16 15h9m-9 4h6" fill="none" stroke="#18694f" stroke-linecap="round" stroke-width="1.5"/></svg>Lienzo</div>
+<div class="modeBar" role="group" aria-label="Modo de Lienzo">
+<button id="inboxMode" data-icon="pen" aria-pressed="true">Inbox</button>
+<button id="clipMode" data-icon="clip" aria-pressed="false">Portapapeles</button>
+</div>
 <div class="group"><button id="account" class="outline" data-icon="github"><span>Conectar GitHub</span></button><span class="separator"></span><button class="icon" id="theme" data-icon="moon" title="Modo oscuro"></button></div>
 </nav></header>
-<main>
+<main id="original">
 <div class="row"><h1>inbox<span>.md</span></h1>
 <div class="group actions">
 <span id="draftHint">Cada envío agrega una entrada</span>
@@ -163,6 +210,46 @@ body.focus #importButton,body.focus #copy{display:none}
 <div class="foot"><span class="status" id="status" role="status">Solo en esta pestaña</span><div class="counts"><span id="words">0 palabras</span><span id="chars">0 caracteres</span></div></div>
 </section>
 </main>
+<main id="port" hidden>
+<div class="row"><div><h1>Portapapeles</h1><p>Dejá un texto en una laptop y copialo más tarde en la otra.</p></div>
+<button id="refreshClip" class="outline" data-icon="refresh" aria-label="Actualizar portapapeles"><span>Actualizar</span></button></div>
+<div id="clipErr" role="alert" hidden></div>
+<div id="clipPanels">
+<section class="sheet"><div class="tools"><h2 data-icon="upload">Dejar texto</h2><button id="clearDraft">Limpiar</button></div>
+<div class="zone"><textarea id="draft" aria-label="Texto para pasar" placeholder="Pegá texto para guardarlo al instante, o escribí y pulsá Guardar." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div class="foot"><span class="status" id="clipSendState" role="status">Solo en esta pestaña</span>
+<button class="primary" data-icon="upload" id="storeClip"><span>Guardar</span></button></div></section>
+<section class="sheet" id="clipRight"><div class="tools"><h2 data-icon="download">Último pase</h2><button id="deleteClip" data-icon="remove" hidden>Retirar</button></div>
+<div class="zone"><div id="clipEmpty"><svg class="illustration" aria-hidden="true" viewBox="0 0 440 132" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="laptop">
+<rect x="14" y="12" width="118" height="80" rx="8" fill="var(--soft)"/>
+<rect x="21" y="19" width="104" height="66" rx="3" stroke-width="1.25" fill="var(--paper)"/>
+<path d="M3 92h140q-2 10-12 10H15Q5 102 3 92Z" fill="var(--soft)"/>
+<path d="M60 92v3h26v-3" stroke-width="1.4"/>
+</g></defs>
+<ellipse cx="93" cy="112" rx="78" ry="5" fill="var(--soft)" stroke="none"/>
+<ellipse cx="347" cy="112" rx="78" ry="5" fill="var(--soft)" stroke="none"/>
+<use href="#laptop" x="20" y="7"/><use href="#laptop" x="274" y="7"/>
+<path d="M59 44h44M59 55h65M59 66h35M59 77h48" stroke-width="3"/><path d="M114 72v10" stroke="var(--gold)"/>
+<path d="M313 44h44M313 55h65M313 66h35M313 77h48" stroke-width="3" opacity=".7"/>
+<path d="M166 64h106" stroke-dasharray="3 6"/><path d="m268 59 6 5-6 5M171 59l-6 5 6 5"/>
+<g transform="rotate(8 220 63)">
+<rect x="200" y="40" width="40" height="48" rx="6" fill="var(--paper)"/>
+<path d="M210 54h14m-14 9h20m-20 9h10"/>
+</g>
+<path d="M210 24v-7m-12 13-5-6m41 4 4-6" stroke="var(--gold)" stroke-width="2.5"/>
+</svg><p id="emptyLabel">Conectá GitHub para consultar el último pase.</p><button id="clipConnect" class="outline" data-icon="github">Conectar GitHub</button></div>
+<textarea id="clipValue" aria-label="Último pase" autocomplete="off" readonly hidden spellcheck="false"></textarea></div>
+<div class="foot"><span id="clipReadState" class="status" role="status">Sin conexión</span>
+<div class="group"><button id="copyOnly" class="outline">Copiar</button><button id="takeClip" class="primary" data-icon="copy">Copiar y retirar</button></div></div></section>
+</div>
+<p id="clipNote" data-icon="lock">Usá el mismo token en ambos equipos. El pase se cifra antes de salir de tu navegador.</p>
+<details><summary>¿Qué se guarda en GitHub?</summary>
+<p>Este portapapeles conserva un único pase de hasta 700 KB en <code>.lienzo/pase.json</code> dentro del repositorio privado. Las entradas de inbox.md quedan aparte. Al pegar en el panel izquierdo con ambos paneles vacíos y GitHub conectado, el texto se guarda enseguida. Si ya hay un borrador local, pegá y pulsá Guardar. Si ya hay un pase, podés reemplazarlo con el botón.</p>
+<p>El pase permanece disponible hasta que lo retires o reemplaces. «Copiar y retirar» elimina el archivo después de copiar el texto. Las versiones cifradas siguen en el historial de Git. Si cambiás o perdés el token, no podrás abrir los pases anteriores con el nuevo. No uses este espacio para contraseñas ni datos que no puedas compartir.</p>
+<p>La página consulta el último pase al abrir esta pestaña, al volver a ella y cada 15 segundos mientras está visible. «Limpiar» solo borra el borrador local.</p></details>
+</main>
+
 <div id="toast" role="status" hidden></div>
 <dialog id="connection" aria-labelledby="connectTitle">
 <form id="auth" autocomplete="off">
@@ -172,7 +259,7 @@ body.focus #importButton,body.focus #copy{display:none}
 <input id="repo" placeholder="usuario/repositorio" required autocapitalize="off" spellcheck="false" maxlength="145">
 <label for="token">Token de acceso de GitHub</label>
 <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required spellcheck="false">
-<p>El token se usa solo con la API de GitHub. Al recargar o cerrar la página, tendrás que volver a ingresarlo.</p>
+<p>El token se mantiene en memoria. Solo se envía a la API de GitHub. Al recargar o cerrar la página, tendrás que volver a ingresarlo.</p>
 <details><summary>Cómo preparar el acceso</summary>
 <ol><li>Creá un <a href="https://github.com/new" rel="noopener noreferrer" target="_blank">repo privado</a> con un README, sin colaboradores y sin Pages. Usá un repo distinto al del editor.</li>
 <li>Generá un <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener noreferrer" target="_blank">fine-grained token</a> con vencimiento. Elegí <b>Only select repositories</b> y marcá solo ese repo.</li>
@@ -188,6 +275,11 @@ Cada envío queda en el historial de Git, incluso si después se vacía inbox.md
 (()=>{
 const $=id=>document.getElementById(id);
 const paths={
+ clip:'M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h6',
+ refresh:'M20 5v6h-6m6 0A8 8 0 1 0 19 16',
+ lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ remove:'M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7',
+
  github:'M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.15v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .7Z',
  moon:'M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42',
@@ -229,6 +321,8 @@ function status(){
  b.querySelector('span').textContent=session?session.repo:'Conectar GitHub';
  b.title=session?'Repositorio privado · Opciones de conexión':'Conectar GitHub';
  b.disabled=$('importButton').disabled=editor.readOnly=writing||reading;
+ $('inboxMode').disabled=$('clipMode').disabled=reading||writing;
+ paintClip();
  $('save').disabled=writing||reading||!editor.value.trim();
  $('save').querySelector('span').textContent=writing?'Enviando…':'Enviar';
  $('last').hidden=!lastId;
@@ -335,11 +429,11 @@ $('file').onchange=async e=>{
 };
 // API de GitHub. Las credenciales viven únicamente en la memoria de esta página.
 class ApiError extends Error{constructor(message,code){super(message);this.code=code}}
-async function api(s,path='',data,raw=false){
+async function api(s,path='',data,raw=false,method=data?'PUT':'GET'){
  let res;
  try{
   res=await fetch('https://api.github.com/repos/'+s.repo+path,{
-   method:data?'PUT':'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+   method,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
    signal:AbortSignal.timeout(25000),
    headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+s.token,...(data?{'Content-Type':'application/json'}:{})},
    body:data?JSON.stringify(data):undefined
@@ -428,11 +522,193 @@ async function append(s,entry){
   }
  }
 }
+// Un solo pase compartido. El archivo requiere el mismo token para descifrarlo.
+const clipPath='/contents/.lienzo/pase.json', draft=$('draft'), maxClip=700000;
+let clipping=false,clipWriting=false,refreshing=false,fresh=false,parcel=null,clipError='',draftStatus='',generation=0;
+const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const contextFor=s=>encoder.encode('Lienzo/clip/v1/'+s.id+'/'+s.branch+clipPath);
+async function clipKey(s,salt){
+ const base=await crypto.subtle.importKey('raw',encoder.encode(s.token),'HKDF',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:contextFor(s)},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(s,text){
+ const plain=encoder.encode(text);
+ if(!plain.length||plain.length>maxClip)throw new ApiError('El pase debe tener entre 1 byte y 700 KB.');
+ const salt=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const date=new Date().toISOString();
+ const key=await clipKey(s,salt);
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(date)},key,plain);
+ const payload={format:'lienzo-pase-1',date,salt:encode(salt),iv:encode(iv),data:encode(new Uint8Array(encrypted))};
+ return {content:encode(encoder.encode(JSON.stringify(payload)+'\n')),date};
+}
+async function unseal(s,file){
+ if(file.type!=='file'||file.target||file.submodule_git_url||!file.sha||file.size>1000000||file.encoding!=='base64'||typeof file.content!=='string')throw new ApiError('La ruta del pase está ocupada por otro tipo de archivo. No se modificó.');
+ let d,salt,iv,cipher;
+ try{
+  const bytes=b64bytes(file.content);
+  if(file.size!==bytes.length)throw Error();
+  d=JSON.parse(utf8.decode(bytes));salt=b64bytes(d.salt);iv=b64bytes(d.iv);cipher=b64bytes(d.data);
+  if(d.format!=='lienzo-pase-1'||iv.length!==12||salt.length!==32||cipher.length<17||cipher.length>maxClip+16||new Date(d.date).toISOString()!==d.date)throw Error();
+ }catch{throw new ApiError('El archivo existente no es un pase válido. No se modificó.')}
+ try{
+  const key=await clipKey(s,salt);
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:encoder.encode(d.date)},key,cipher);
+  return {sha:file.sha,text:utf8.decode(bytes),date:d.date};
+ }catch{return {sha:file.sha,locked:true}}
+}
+async function readClip(s){
+ await check(s);
+ let file;
+ try{file=await api(s,clipPath+'?ref='+encodeURIComponent(s.branch))}
+ catch(err){
+  if(err.code!==404)throw err;
+  const root=await api(s,'/contents?ref='+encodeURIComponent(s.branch));
+  if(!Array.isArray(root))throw new ApiError('No se pudo leer el repositorio.');
+  const folder=root.find(f=>f.name==='.lienzo');
+  if(folder){
+   if(folder.type!=='dir')throw new ApiError('La ruta .lienzo ya está ocupada.');
+   const list=await api(s,'/contents/.lienzo?ref='+encodeURIComponent(s.branch));
+   if(!Array.isArray(list)||list.some(f=>f.name==='pase.json'))throw new ApiError('El pase cambió durante la lectura. Actualizá la página.');
+  }
+  return null;
+ }
+ return unseal(s,file);
+}
+function paintClip(){
+ const busy=clipWriting||reading||writing;
+ const has=!!parcel&&!parcel.locked,canUse=has&&fresh&&!!session;
+ $('account').disabled=$('inboxMode').disabled=$('clipMode').disabled=busy;
+ $('inboxMode').setAttribute('aria-pressed',String(!clipping));$('clipMode').setAttribute('aria-pressed',String(clipping));
+ $('clipErr').hidden=!clipError;$('clipErr').textContent=clipError;
+ $('clipEmpty').hidden=has;$('clipValue').hidden=!has;
+ if($('clipValue').value!==(has?parcel.text:''))$('clipValue').value=has?parcel.text:'';
+ $('emptyLabel').textContent=!session?'Conectá GitHub para consultar el último pase.':parcel?.locked?'No se pudo descifrar el pase. Usá el token de origen o retiralo si ya no lo necesitás.':!fresh?(refreshing?'Buscando el último pase…':'Actualizá para comprobar si hay un pase.'):'Todavía no hay un pase para recoger.';
+ $('clipConnect').hidden=!!session;
+ $('refreshClip').disabled=busy||refreshing;
+ $('copyOnly').disabled=busy||!has;
+ $('takeClip').disabled=busy||!canUse;
+ $('deleteClip').hidden=!parcel;$('deleteClip').disabled=busy||!fresh;
+ draft.readOnly=busy;$('clearDraft').disabled=busy||!draft.value;
+ $('storeClip').disabled=busy||!draft.value.length||!!parcel?.locked;
+ $('storeClip').querySelector('span').textContent=parcel?'Reemplazar':'Guardar';
+ const st=$('clipSendState'),rt=$('clipReadState');
+ st.textContent=draftStatus||(draft.value?'Sin guardar':session?'Listo para pegar':'Solo en esta pestaña');
+ st.dataset.kind=draft.value?'pending':session?'ok':'';
+ rt.textContent=!session?'Sin conexión':refreshing&&!fresh?'Consultando…':!fresh?'Sin verificar':parcel?.locked?'Bloqueado':has?new Date(parcel.date).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Vacío';
+ rt.dataset.kind=has&&fresh?'ok':parcel?.locked?'pending':'';
+}
+function forgetClip(){
+ generation++;parcel=null;fresh=false;clipError='';draftStatus='';refreshing=false;paintClip();
+}
+function showMode(enable){
+ if(clipWriting||writing||reading)return;
+ clipping=enable;$('original').hidden=enable;$('port').hidden=!enable;
+ document.title=enable?'Portapapeles · Lienzo':'Lienzo · inbox.md';
+ paintClip();
+ if(enable&&session)return refreshClip();
+}
+function failClip(e){
+ fresh=false;
+ if(e.code===401||e.code==='unsafe'){session=null;lastId='';forgetClip();status()}
+ clipError=[409,422,404].includes(e.code)?'Hay un cambio o un problema de permisos. Actualizá antes de volver a intentar.':e.message;
+}
+async function refreshClip(){
+ if(!clipping||!session||clipWriting||refreshing||writing||reading||document.hidden||choice.open||connection.open)return;
+ const s=session,turn=++generation;
+ refreshing=true;paintClip();
+ try{
+  const next=await readClip(s);
+  if(session!==s||turn!==generation)return;
+  if(parcel?.sha!==next?.sha&&draftStatus==='Guardado en GitHub')draftStatus='';
+  parcel=next;fresh=true;clipError='';
+ }catch(e){if(session===s&&turn===generation)failClip(e)}
+ finally{if(turn===generation){refreshing=false;paintClip()}}
+}
+function startWrite(){
+ generation++;refreshing=false;clipWriting=true;clipError='';paintClip();
+}
+function endWrite(){clipWriting=false;paintClip()}
+async function storeClip(){
+ if(!clipping||clipWriting||reading||writing||connection.open||choice.open||!draft.value)return;
+ if(!session)return connect('clip-save');
+ const s=session,text=draft.value,previous=parcel;
+ if(text.includes(s.token)){clipError='Quitá el token antes de enviar el texto.';paintClip();return}
+ if(previous?.locked)return;
+ if(previous&&!await choose('¿Reemplazar el pase?','El texto anterior dejará de estar disponible en las otras laptops.',['Cancelar','Reemplazar']))return;
+ if(previous?.sha!==parcel?.sha||s!==session){toast('El pase cambió. Revisalo antes de reemplazarlo.');return}
+ startWrite();draftStatus='Guardando…';paintClip();
+ try{
+  const packed=await seal(s,text);
+  const latest=await readClip(s);
+  if(latest?.sha!==previous?.sha){
+   parcel=latest;fresh=true;clipError='El pase cambió en otro equipo. Tu borrador sigue acá. Revisá el último pase antes de guardar.';draftStatus='Sin guardar';return;
+  }
+  if(latest?.text===text){
+   parcel=latest;fresh=true;
+  }else{
+   const result=await api(s,clipPath,{message:'Actualizar pase cifrado',branch:s.branch,content:packed.content,...(previous?{sha:previous.sha}:{})});
+   if(!result.content?.sha)throw new ApiError('No llegó la confirmación. Actualizá para verificar el pase.');
+   parcel={text,date:packed.date,sha:result.content.sha};fresh=true;
+  }
+  if(draft.value===text)draft.value='';
+  draftStatus='Guardado en GitHub';toast('Pase disponible en el otro equipo');
+ }catch(e){draftStatus='Sin guardar';failClip(e)}
+ finally{endWrite()}
+}
+async function takeClip(remove,copy){
+ const s=session,item=parcel;
+ if(!s||!item||clipWriting||reading||writing||(!fresh&&remove)||(copy&&item.locked))return;
+ if(!copy){
+  const confirmed=await choose('¿Retirar el pase?',item.locked?'El archivo está bloqueado. Si lo retirás, dejará de estar disponible aunque después recuperes el token anterior.':'El archivo se eliminará del repositorio. La versión cifrada seguirá en el historial de Git.',['Cancelar','Retirar']);
+  if(!confirmed||s!==session||item.sha!==parcel?.sha)return;
+ }
+ startWrite();let copied=false;
+ try{
+  if(copy){
+   try{await navigator.clipboard.writeText(item.text);copied=true}
+   catch{$('clipValue').focus();$('clipValue').select();clipError='Copiá el texto seleccionado con Ctrl+C o ⌘C. No se retiró el pase.';return}
+  }
+  if(!remove){toast('Texto copiado');return}
+  await check(s);
+  const result=await api(s,clipPath,{message:'Retirar pase cifrado',branch:s.branch,sha:item.sha},false,'DELETE');
+  if(!result.commit?.sha)throw new ApiError('No llegó la confirmación del retiro. Actualizá para verificarlo.');
+  parcel=null;fresh=true;draftStatus='';toast(copied?'Texto copiado y pase retirado':'Pase retirado');
+ }catch(e){failClip(e);if(copied)clipError='Texto copiado. '+clipError}
+ finally{endWrite()}
+}
+$('inboxMode').onclick=()=>showMode(false);
+$('clipMode').onclick=()=>showMode(true);
+$('storeClip').onclick=()=>storeClip();
+$('takeClip').onclick=()=>takeClip(true,true);
+$('copyOnly').onclick=()=>takeClip(false,true);
+$('deleteClip').onclick=()=>takeClip(true,false);
+$('clipConnect').onclick=()=>connect('clip');
+$('refreshClip').onclick=()=>session?refreshClip():connect('clip');
+$('clearDraft').onclick=()=>{draft.value='';draftStatus='';paintClip();draft.focus()};
+draft.oninput=()=>{draftStatus='';paintClip()};
+draft.onpaste=async e=>{
+ if(clipWriting||reading||writing||!clipping)return;
+ const text=e.clipboardData?.getData('text/plain');
+ if(!text||draft.value)return;
+ e.preventDefault();draft.value=text;draft.oninput();
+ if(!session)return connect('clip-save');
+ if(!parcel)await storeClip();
+ else if(parcel&&!parcel.locked)toast('Ya hay un pase. Elegí Reemplazar para cambiarlo.');
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshClip()});
+window.addEventListener('focus',()=>refreshClip());
+window.setInterval?.(refreshClip,15000);
+
 function connect(action){
- if(!standalone){message('Para conectar GitHub, abrí el archivo descargado en tu navegador o usá tu propia página por HTTPS.');return}
+ if(!standalone){toast('Abrí Lienzo en una pestaña independiente por HTTPS o como archivo local.');return}
  mode=action;
  $('intent').textContent=action==='save'?'Al conectar, tu texto se agregará al final de inbox.md como una nueva entrada.':'Cada envío se agregará al final de inbox.md en tu repositorio privado. El archivo se crea con la primera entrada.';
+ if(clipping)$('intent').textContent='Usá el mismo repositorio privado y el mismo token en las dos laptops. El token también sirve para cifrar y abrir el pase.';
  $('submit').textContent=action==='save'?'Conectar y enviar':'Conectar';
+ if(action==='clip-save'){
+  $('intent').textContent='Conectate para guardar el texto cifrado en el portapapeles del repo privado. Usá el mismo token en ambos equipos. Si ya hay un pase, podrás revisarlo antes de reemplazarlo.';
+  $('submit').textContent='Conectar y guardar';
+ }
  $('authError').textContent='';$('token').value='';
  if(session)$('repo').value=session.repo;
  connection.showModal();
@@ -456,13 +732,16 @@ $('auth').onsubmit=async e=>{
   saveNow=mode==='save';
  }catch(err){error.textContent=err.message}
  finally{reading=false;fields.forEach(f=>f.disabled=false);status()}
- if(saveNow)await save();
+ if(saveNow)await save();else if(clipping&&session){
+  await refreshClip();
+  if(mode==='clip-save'&&fresh&&!parcel)await storeClip();
+ }
 };
 $('account').onclick=async()=>{
  if(!session)return connect('open');
- const a=await choose('Repositorio privado',session.repo+' · '+session.branch+' · inbox.md. Al desconectar se olvida el token. El borrador permanece en esta pestaña.',['Cancelar','Desconectar']);
+ const a=await choose('Repositorio privado',session.repo+' · '+session.branch+'. Al desconectar, se olvida el token y se oculta el pase recibido. Los borradores permanecen en esta pestaña.',['Cancelar','Desconectar']);
  if(a===1){
-  session=null;lastId='';$('repo').value='';change();
+  session=null;lastId='';$('repo').value='';forgetClip();change();
  }
 };
 async function save(){
@@ -481,7 +760,7 @@ async function save(){
   if(editor.value===text){editor.value='';render.replaceChildren();view(false);counts()}
   toast('Entrada enviada · '+lastId.slice(0,8));
  }catch(err){
-  if([401,403,404,'unsafe'].includes(err.code)){session=null;lastId=''}
+  if([401,403,404,'unsafe'].includes(err.code)){session=null;lastId='';forgetClip()}
   message(err.message+' Tu texto sigue en esta pestaña.'+(!session?' Volvé a conectar GitHub.':''));
  }finally{writing=false;status()}
 }
@@ -489,13 +768,13 @@ $('save').onclick=()=>save();
 document.addEventListener('keydown',e=>{
  if(connection.open||choice.open||e.isComposing)return;
  if((e.ctrlKey||e.metaKey)&&(e.key==='Enter'||e.key.toLowerCase()==='s')){
-  e.preventDefault();if(!e.repeat)save();
+  e.preventDefault();if(!e.repeat){if(clipping){if(!$('storeClip').disabled)storeClip()}else save()}
  }
  if(e.key==='Escape'&&document.body.classList.contains('focus'))$('expand').click();
 });
-window.addEventListener('beforeunload',e=>{if(dirty()||writing){e.preventDefault();e.returnValue=true}});
+window.addEventListener('beforeunload',e=>{if(dirty()||writing||draft.value.length||clipWriting){e.preventDefault();e.returnValue=true}});
 window.addEventListener('pagehide',()=>{
- session=null;pending=null;lastId='';$('token').value='';editor.value='';render.replaceChildren();$('repo').value='';
+ session=null;pending=null;lastId='';draft.value='';forgetClip();$('token').value='';editor.value='';render.replaceChildren();$('repo').value='';
 });
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 if(!standalone){
@@ -504,6 +783,7 @@ if(!standalone){
  $('intent').textContent='Abrí la página directamente por HTTPS o el archivo local en tu navegador para conectar GitHub.';
 }
 change();
+if(location.hash==='#pase')showMode(true);
 })();
 </script>
 </body>
