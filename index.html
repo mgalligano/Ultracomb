@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lG8H6fYkz8NaU9BczTa5w2S9pc1FVz84wQOzH1Hu7+8='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jHx2XOCjZzHD2aSsMVOjhlc5dURKtwl7rQru4PoOv+s='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lienzo · inbox.md</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23196954'/%3E%3Cpath fill='white' d='M8 7h16v13l-6 6H8z'/%3E%3Cpath fill='%2384c2a3' d='M18 26v-6h6z'/%3E%3C/svg%3E">
 <style>
@@ -42,8 +42,8 @@ h1 span{color:var(--quiet)}
 #last code{background:none;padding:0;font:inherit;font-family:ui-monospace,monospace}
 #save:disabled{opacity:.76}
 #save .i{height:17px;width:17px}
-#draftHint{font-size:13px;font-weight:400;color:var(--muted)}
-body.focus #last,body.focus #draftHint{display:none}
+
+body.focus #last{display:none}
 .primary{background:#18694f;color:#fff;min-height:42px;padding:0 17px;box-shadow:0 1px 2px #06281c20}
 .primary:hover{background:#11543e}
 kbd{font-family:inherit;line-height:1.55;font-size:11px;font-weight:500;color:#e2f5ee;border:1px solid #ffffff50;border-radius:5px;padding:1px 5px;margin-left:6px}
@@ -74,7 +74,7 @@ kbd{font-family:inherit;line-height:1.55;font-size:11px;font-weight:500;color:#e
 #render blockquote{margin:1em 0;padding-left:18px;border-left:3px solid var(--accent);color:var(--muted);white-space:pre-wrap}
 code,pre{background:var(--hover);font-size:.92em;border-radius:6px;padding:.2em .35em}
 pre{padding:15px;overflow:auto}hr{border:none;border-top:1px solid var(--line)}
-#render .empty{color:var(--quiet)}
+
 body.focus header,body.focus h1{display:none}
 body.focus main{padding:0;width:100%;height:100dvh;min-height:300px}
 body.focus .row{position:absolute;right:12px;top:8px;z-index:2;margin:0}
@@ -84,11 +84,14 @@ body.focus #text,body.focus #render{padding-inline:max(6%,(100% - 900px)/2)}
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:min(460px,94vw);padding:26px;box-shadow:0 24px 80px #102e2030}
 dialog::backdrop{background:#14291f55;backdrop-filter:blur(3px)}
 h2{font:normal 26px/1.2 Georgia,serif;margin:0;letter-spacing:-.6px}
-dialog p,dialog details{overflow-wrap:anywhere;color:var(--muted);font-size:14px}
+dialog p{overflow-wrap:anywhere;color:var(--muted);font-size:14px}
 dialog label{font-weight:600;display:block;margin:15px 0 6px;font-size:13px}
 dialog input{width:100%;padding:10px 11px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:16px}
 dialog .group{justify-content:flex-end;gap:9px;margin-top:22px;flex-wrap:wrap}
-dialog summary,a{color:var(--accent);cursor:pointer}dialog ol{padding-left:20px}dialog li{margin-bottom:7px}
+a{color:var(--accent);cursor:pointer}
+#connection{width:min(410px,94vw)}
+#question:empty,#authError:empty,#emptyLabel:empty{display:none}
+.status:empty:before{display:none}
 dialog .err{color:var(--warn);margin-bottom:0}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:9px;font-size:13px;text-align:center;z-index:3}
 @media(max-width:700px){
@@ -96,7 +99,7 @@ header{height:62px}nav{width:93%}.brand{font-size:23px;gap:7px}.brand svg{width:
 #account{font-size:12px;padding:0 9px;gap:6px}
 main{width:94%;padding:23px 0 16px;height:calc(100dvh - 62px);min-height:390px}
 .row{margin:0 4px 17px;gap:6px}h1{font-size:29px}
-.actions{gap:8px}#draftHint{display:none}
+.actions{gap:8px}
 kbd,.separator{display:none}.primary{padding:0 12px;min-height:39px;font-size:13px}
 .tools{padding:9px 7px}.group,.tabs{gap:0}.tabs button{padding:0 9px;gap:5px;font-size:12px}
 .icon{width:34px}.sheet{border-radius:14px}#text,#render{padding:22px 18px}
@@ -116,7 +119,7 @@ body.focus #importButton,body.focus #copy{display:none}
 .modeBar button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 4px #20372511;border-color:var(--line)}
 .modeBar svg.i{height:16px;width:16px}
 #port{height:auto;min-height:0}
-#port .row p{margin:8px 0 0;color:var(--muted);font-size:15px}
+
 #port .row h1{letter-spacing:-1.3px}
 #port .row button{flex:none;font-size:13px}
 #clipPanels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -129,7 +132,7 @@ body.focus #importButton,body.focus #copy{display:none}
 #clipPanels .foot button{font-size:13px;font-weight:600}
 #clipPanels textarea{height:100%;width:100%;resize:none;background:none;display:block;padding:24px;outline:none;border:none;font:15px/1.65 ui-monospace,Consolas,monospace}
 #clipPanels textarea:focus{box-shadow:inset 3px 0 var(--accent)}
-#clipPanels textarea::placeholder{color:var(--muted);opacity:.85}
+
 #clipPanels .zone{position:relative;height:clamp(240px,43vh,560px)}
 #clipPanels .group{gap:7px;flex-wrap:wrap}
 #clipPanels .status{font-size:12px}
@@ -137,10 +140,7 @@ body.focus #importButton,body.focus #copy{display:none}
 #clipEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:var(--muted);text-align:center;padding:20px}
 #clipEmpty .illustration{color:var(--accent);width:min(235px,80%);opacity:.7;max-height:85px}
 #clipEmpty p{margin:0;max-width:300px}
-#clipNote{display:flex;gap:7px;align-items:center;justify-content:center;margin:20px 0 0;color:var(--muted);font-size:13px}
-#clipNote svg.i{height:16px;width:16px}
-#port details{color:var(--muted);font-size:13px;max-width:620px;margin:12px auto}
-#port summary{text-align:center;cursor:pointer}
+
 #clipErr{padding:12px 16px;background:var(--paper);color:var(--warn);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
 @media(min-width:950px){nav{display:grid;grid-template-columns:1fr auto 1fr}nav>.group{justify-self:end}}
 @media(max-width:950px){#account{max-width:30vw}.modeBar button{padding:0 9px}#clipPanels .foot{flex-wrap:wrap}}
@@ -150,8 +150,8 @@ body.focus #importButton,body.focus #copy{display:none}
  #clipPanels{grid-template-columns:1fr;gap:15px}#clipPanels .zone{height:clamp(145px,22dvh,350px)}
  #clipPanels .tools{padding:8px 14px;min-height:46px}#clipPanels .foot{padding:9px 14px;min-height:58px}
  #clipPanels textarea{padding:14px;font-size:16px}#clipEmpty{gap:6px;padding:12px}#clipEmpty .illustration{max-height:48px}
- #port .row p{font-size:13px}#port .row button{padding:0 8px}#port .row h1{font-size:27px}
- #clipNote{padding:0 8px}#clipPanels .foot button{padding:0 10px}
+ #port .row button{padding:0 8px}#port .row h1{font-size:27px}
+ #clipPanels .foot button{padding:0 10px}
 }
 @media(max-width:399px){#refreshClip span{display:none}#refreshClip{width:37px}#clipPanels .status{max-width:100%}}
 </style>
@@ -168,9 +168,8 @@ body.focus #importButton,body.focus #copy{display:none}
 <main id="original">
 <div class="row"><h1>inbox<span>.md</span></h1>
 <div class="group actions">
-<span id="draftHint">Cada envío agrega una entrada</span>
 <button id="last" data-icon="copy" hidden><span>Último ID</span><code></code></button>
-<button class="primary" data-icon="send" id="save" title="Agregar una entrada a inbox.md" aria-keyshortcuts="Control+Enter Meta+Enter"><span>Enviar</span><kbd>Ctrl ↵</kbd></button>
+<button class="primary" data-icon="send" id="save" title="Enviar" aria-keyshortcuts="Control+Enter Meta+Enter"><span>Enviar</span><kbd>Ctrl ↵</kbd></button>
 </div></div>
 <section class="sheet" aria-label="Editor de Markdown">
 <div class="tools">
@@ -179,7 +178,7 @@ body.focus #importButton,body.focus #copy{display:none}
 <button class="icon" id="importButton" data-icon="upload" title="Importar .md o .txt"></button>
 <input type="file" id="file" hidden accept=".txt,.md,.markdown,text/plain,text/markdown">
 <button class="icon" id="copy" data-icon="copy" title="Copiar texto"></button>
-<button class="icon" id="download" data-icon="download" title="Descargar esta entrada como .md"></button>
+<button class="icon" id="download" data-icon="download" title="Descargar .md"></button>
 <div class="separator"></div>
 <button class="icon" id="expand" data-icon="expand" title="Ampliar editor"></button>
 </div></div>
@@ -203,21 +202,21 @@ body.focus #importButton,body.focus #copy{display:none}
 </g>
 <g id="trees"></g>
 </svg>
-<textarea id="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Texto de la nueva entrada" placeholder="Escribí o pegá una nueva entrada…"></textarea>
+<textarea id="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Texto de la nueva entrada"></textarea>
 <article id="render" hidden aria-label="Vista previa de Markdown"></article>
 </div>
 <div id="alert" role="alert" hidden></div>
-<div class="foot"><span class="status" id="status" role="status">Solo en esta pestaña</span><div class="counts"><span id="words">0 palabras</span><span id="chars">0 caracteres</span></div></div>
+<div class="foot"><span class="status" id="status" role="status"></span><div class="counts"><span id="words">0 palabras</span><span id="chars">0 caracteres</span></div></div>
 </section>
 </main>
 <main id="port" hidden>
-<div class="row"><div><h1>Portapapeles</h1><p>Dejá un texto en una laptop y copialo más tarde en la otra.</p></div>
+<div class="row"><h1>Portapapeles</h1>
 <button id="refreshClip" class="outline" data-icon="refresh" aria-label="Actualizar portapapeles"><span>Actualizar</span></button></div>
 <div id="clipErr" role="alert" hidden></div>
 <div id="clipPanels">
-<section class="sheet"><div class="tools"><h2 data-icon="upload">Dejar texto</h2><button id="clearDraft">Limpiar</button></div>
-<div class="zone"><textarea id="draft" aria-label="Texto para pasar" placeholder="Pegá texto para guardarlo al instante, o escribí y pulsá Guardar." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
-<div class="foot"><span class="status" id="clipSendState" role="status">Solo en esta pestaña</span>
+<section class="sheet"><div class="tools"><h2 data-icon="upload">Nuevo pase</h2><button id="clearDraft">Limpiar</button></div>
+<div class="zone"><textarea id="draft" aria-label="Nuevo pase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div class="foot"><span class="status" id="clipSendState" role="status"></span>
 <button class="primary" data-icon="upload" id="storeClip"><span>Guardar</span></button></div></section>
 <section class="sheet" id="clipRight"><div class="tools"><h2 data-icon="download">Último pase</h2><button id="deleteClip" data-icon="remove" hidden>Retirar</button></div>
 <div class="zone"><div id="clipEmpty"><svg class="illustration" aria-hidden="true" viewBox="0 0 440 132" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -238,33 +237,21 @@ body.focus #importButton,body.focus #copy{display:none}
 <path d="M210 54h14m-14 9h20m-20 9h10"/>
 </g>
 <path d="M210 24v-7m-12 13-5-6m41 4 4-6" stroke="var(--gold)" stroke-width="2.5"/>
-</svg><p id="emptyLabel">Conectá GitHub para consultar el último pase.</p><button id="clipConnect" class="outline" data-icon="github">Conectar GitHub</button></div>
+</svg><p id="emptyLabel"></p><button id="clipConnect" class="outline" data-icon="github">Conectar GitHub</button></div>
 <textarea id="clipValue" aria-label="Último pase" autocomplete="off" readonly hidden spellcheck="false"></textarea></div>
 <div class="foot"><span id="clipReadState" class="status" role="status">Sin conexión</span>
 <div class="group"><button id="copyOnly" class="outline">Copiar</button><button id="takeClip" class="primary" data-icon="copy">Copiar y retirar</button></div></div></section>
 </div>
-<p id="clipNote" data-icon="lock">Usá el mismo token en ambos equipos. El pase se cifra antes de salir de tu navegador.</p>
-<details><summary>¿Qué se guarda en GitHub?</summary>
-<p>Este portapapeles conserva un único pase de hasta 700 KB en <code>.lienzo/pase.json</code> dentro del repositorio privado. Las entradas de inbox.md quedan aparte. Al pegar en el panel izquierdo con ambos paneles vacíos y GitHub conectado, el texto se guarda enseguida. Si ya hay un borrador local, pegá y pulsá Guardar. Si ya hay un pase, podés reemplazarlo con el botón.</p>
-<p>El pase permanece disponible hasta que lo retires o reemplaces. «Copiar y retirar» elimina el archivo después de copiar el texto. Las versiones cifradas siguen en el historial de Git. Si cambiás o perdés el token, no podrás abrir los pases anteriores con el nuevo. No uses este espacio para contraseñas ni datos que no puedas compartir.</p>
-<p>La página consulta el último pase al abrir esta pestaña, al volver a ella y cada 15 segundos mientras está visible. «Limpiar» solo borra el borrador local.</p></details>
 </main>
 
 <div id="toast" role="status" hidden></div>
 <dialog id="connection" aria-labelledby="connectTitle">
 <form id="auth" autocomplete="off">
 <h2 id="connectTitle">Conectar GitHub</h2>
-<p id="intent">Conectá el repositorio privado donde se guardarán las entradas.</p>
 <label for="repo">Repositorio privado</label>
-<input id="repo" placeholder="usuario/repositorio" required autocapitalize="off" spellcheck="false" maxlength="145">
-<label for="token">Token de acceso de GitHub</label>
-<input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required spellcheck="false">
-<p>El token se mantiene en memoria. Solo se envía a la API de GitHub. Al recargar o cerrar la página, tendrás que volver a ingresarlo.</p>
-<details><summary>Cómo preparar el acceso</summary>
-<ol><li>Creá un <a href="https://github.com/new" rel="noopener noreferrer" target="_blank">repo privado</a> con un README, sin colaboradores y sin Pages. Usá un repo distinto al del editor.</li>
-<li>Generá un <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener noreferrer" target="_blank">fine-grained token</a> con vencimiento. Elegí <b>Only select repositories</b> y marcá solo ese repo.</li>
-<li>En <b>Repository permissions</b>, elegí <b>Contents → Read and write</b>. Guardá el token en tu gestor de contraseñas.</li></ol>
-Cada envío queda en el historial de Git, incluso si después se vacía inbox.md. No pegues secretos.</details>
+<input id="repo" required autocapitalize="off" spellcheck="false" maxlength="145">
+<label for="token">Token</label>
+<input id="token" type="password" autocomplete="off" required spellcheck="false">
 <p id="authError" class="err" role="alert"></p>
 <div class="group"><button type="button" class="outline" id="cancel">Cancelar</button><button id="submit" class="primary" type="submit">Conectar</button></div>
 </form>
@@ -326,11 +313,10 @@ function status(){
  $('save').disabled=writing||reading||!editor.value.trim();
  $('save').querySelector('span').textContent=writing?'Enviando…':'Enviar';
  $('last').hidden=!lastId;
- $('draftHint').hidden=!!lastId;
  $('last').querySelector('code').textContent=lastId.slice(0,8);
  $('last').title='Copiar ID completo · '+lastId;
  el.dataset.kind=dirty()?'pending':session?'ok':'';
- el.textContent=writing?'Enviando a GitHub…':reading?'Leyendo…':dirty()?'Entrada sin enviar':lastId?'Entrada enviada a inbox.md':session?'Listo para recibir texto':'Solo en esta pestaña';
+ el.textContent=writing?'Enviando a GitHub…':reading?'Leyendo…':dirty()?'Sin enviar':lastId?'Entrada enviada':'';
 }
 $('last').onclick=async()=>{
  try{await navigator.clipboard.writeText(lastId);toast('ID de la última entrada copiado')}
@@ -376,7 +362,7 @@ function preview(){
  render.replaceChildren();
  const add=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)inline(n,txt);render.append(n);return n};
  if(editor.value.length>200000){add('pre',editor.value);return}
- if(!editor.value){add('p','Todavía no hay texto para mostrar.').className='empty';return}
+ if(!editor.value)return;
  let code=null,list=null,para=[];
  const flush=()=>{if(para.length)add('p',para.join('\n'));para=[]};
  for(const l of editor.value.split('\n')){
@@ -422,7 +408,7 @@ $('file').onchange=async e=>{
  reading=true;status();
  try{
   const v=decode(new Uint8Array(await f.arrayBuffer()));
-  if(editor.value&&!await choose('Importar archivo','El archivo reemplazará el borrador actual. Solo se guardará cuando pulses Enviar.',['Cancelar','Reemplazar']))return;
+  if(editor.value&&!await choose('¿Reemplazar el borrador?','',['Cancelar','Reemplazar']))return;
   editor.value=v;view(false);change();
  }catch{message('No se pudo leer el archivo en UTF-8.')}
  finally{reading=false;status();}
@@ -582,7 +568,7 @@ function paintClip(){
  $('clipErr').hidden=!clipError;$('clipErr').textContent=clipError;
  $('clipEmpty').hidden=has;$('clipValue').hidden=!has;
  if($('clipValue').value!==(has?parcel.text:''))$('clipValue').value=has?parcel.text:'';
- $('emptyLabel').textContent=!session?'Conectá GitHub para consultar el último pase.':parcel?.locked?'No se pudo descifrar el pase. Usá el token de origen o retiralo si ya no lo necesitás.':!fresh?(refreshing?'Buscando el último pase…':'Actualizá para comprobar si hay un pase.'):'Todavía no hay un pase para recoger.';
+ $('emptyLabel').textContent=parcel?.locked?'No se pudo descifrar el pase.':'';
  $('clipConnect').hidden=!!session;
  $('refreshClip').disabled=busy||refreshing;
  $('copyOnly').disabled=busy||!has;
@@ -592,7 +578,7 @@ function paintClip(){
  $('storeClip').disabled=busy||!draft.value.length||!!parcel?.locked;
  $('storeClip').querySelector('span').textContent=parcel?'Reemplazar':'Guardar';
  const st=$('clipSendState'),rt=$('clipReadState');
- st.textContent=draftStatus||(draft.value?'Sin guardar':session?'Listo para pegar':'Solo en esta pestaña');
+ st.textContent=draftStatus||(draft.value?'Sin guardar':'');
  st.dataset.kind=draft.value?'pending':session?'ok':'';
  rt.textContent=!session?'Sin conexión':refreshing&&!fresh?'Consultando…':!fresh?'Sin verificar':parcel?.locked?'Bloqueado':has?new Date(parcel.date).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Vacío';
  rt.dataset.kind=has&&fresh?'ok':parcel?.locked?'pending':'';
@@ -634,7 +620,7 @@ async function storeClip(){
  const s=session,text=draft.value,previous=parcel;
  if(text.includes(s.token)){clipError='Quitá el token antes de enviar el texto.';paintClip();return}
  if(previous?.locked)return;
- if(previous&&!await choose('¿Reemplazar el pase?','El texto anterior dejará de estar disponible en las otras laptops.',['Cancelar','Reemplazar']))return;
+ if(previous&&!await choose('¿Reemplazar el pase?','',['Cancelar','Reemplazar']))return;
  if(previous?.sha!==parcel?.sha||s!==session){toast('El pase cambió. Revisalo antes de reemplazarlo.');return}
  startWrite();draftStatus='Guardando…';paintClip();
  try{
@@ -651,7 +637,7 @@ async function storeClip(){
    parcel={text,date:packed.date,sha:result.content.sha};fresh=true;
   }
   if(draft.value===text)draft.value='';
-  draftStatus='Guardado en GitHub';toast('Pase disponible en el otro equipo');
+  draftStatus='Guardado en GitHub';toast('Pase guardado');
  }catch(e){draftStatus='Sin guardar';failClip(e)}
  finally{endWrite()}
 }
@@ -659,7 +645,7 @@ async function takeClip(remove,copy){
  const s=session,item=parcel;
  if(!s||!item||clipWriting||reading||writing||(!fresh&&remove)||(copy&&item.locked))return;
  if(!copy){
-  const confirmed=await choose('¿Retirar el pase?',item.locked?'El archivo está bloqueado. Si lo retirás, dejará de estar disponible aunque después recuperes el token anterior.':'El archivo se eliminará del repositorio. La versión cifrada seguirá en el historial de Git.',['Cancelar','Retirar']);
+  const confirmed=await choose(item.locked?'¿Retirar el pase bloqueado?':'¿Retirar el pase?','',['Cancelar','Retirar']);
   if(!confirmed||s!==session||item.sha!==parcel?.sha)return;
  }
  startWrite();let copied=false;
@@ -693,7 +679,7 @@ draft.onpaste=async e=>{
  e.preventDefault();draft.value=text;draft.oninput();
  if(!session)return connect('clip-save');
  if(!parcel)await storeClip();
- else if(parcel&&!parcel.locked)toast('Ya hay un pase. Elegí Reemplazar para cambiarlo.');
+ else if(parcel&&!parcel.locked)toast('Hay un pase pendiente.');
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshClip()});
 window.addEventListener('focus',()=>refreshClip());
@@ -702,11 +688,8 @@ window.setInterval?.(refreshClip,15000);
 function connect(action){
  if(!standalone){toast('Abrí Lienzo en una pestaña independiente por HTTPS o como archivo local.');return}
  mode=action;
- $('intent').textContent=action==='save'?'Al conectar, tu texto se agregará al final de inbox.md como una nueva entrada.':'Cada envío se agregará al final de inbox.md en tu repositorio privado. El archivo se crea con la primera entrada.';
- if(clipping)$('intent').textContent='Usá el mismo repositorio privado y el mismo token en las dos laptops. El token también sirve para cifrar y abrir el pase.';
  $('submit').textContent=action==='save'?'Conectar y enviar':'Conectar';
  if(action==='clip-save'){
-  $('intent').textContent='Conectate para guardar el texto cifrado en el portapapeles del repo privado. Usá el mismo token en ambos equipos. Si ya hay un pase, podrás revisarlo antes de reemplazarlo.';
   $('submit').textContent='Conectar y guardar';
  }
  $('authError').textContent='';$('token').value='';
@@ -739,7 +722,7 @@ $('auth').onsubmit=async e=>{
 };
 $('account').onclick=async()=>{
  if(!session)return connect('open');
- const a=await choose('Repositorio privado',session.repo+' · '+session.branch+'. Al desconectar, se olvida el token y se oculta el pase recibido. Los borradores permanecen en esta pestaña.',['Cancelar','Desconectar']);
+ const a=await choose('Repositorio privado',session.repo+' · '+session.branch,['Cancelar','Desconectar']);
  if(a===1){
   session=null;lastId='';$('repo').value='';forgetClip();change();
  }
@@ -780,7 +763,6 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 if(!standalone){
  $('auth').onsubmit=e=>e.preventDefault();
  $('token').disabled=true;
- $('intent').textContent='Abrí la página directamente por HTTPS o el archivo local en tu navegador para conectar GitHub.';
 }
 change();
 if(location.hash==='#pase')showMode(true);
